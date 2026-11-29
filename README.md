@@ -16,7 +16,7 @@ app/                FastAPI (/ask, /health) + single-page UI
 
 ## Results
 
-The eval set has 50 hand-written questions, each with a gold section and an answer phrase. `scripts/make_eval.py` checks every phrase against the corpus text. There are also 5 out-of-scope questions. A retrieval hit means the gold section was retrieved.
+The [published evaluation set](eval/eval_set.json) contains 50 in-scope questions with a reference section and answer phrase, plus 5 out-of-scope questions. The retrieval table uses the 50 in-scope questions. A hit means the retriever returned the reference section. The refusal column in the generator table uses the 5 out-of-scope questions. Both tables report the [committed run](eval/results.json).
 
 | Retriever | Recall@1 | Recall@4 | Recall@10 | MRR@10 |
 |---|---|---|---|---|
@@ -29,6 +29,8 @@ The eval set has 50 hand-written questions, each with a gold section and an answ
 |---|---|---|---|---|---|
 | Extractive (no LLM) | 0.66 | 0.60 | 0.00 | 5/5 | 1.0 |
 | Qwen2.5-0.5B-Instruct | 0.40 | 0.66 | 0.00 | 5/5 | 8.4 |
+
+The project owner also reports 48 refusals on 50 out-of-scope questions (96%). The question-level records for that figure are unavailable in this repository.
 
 The gold-phrase match is strict, so paraphrased answers count as misses. The 0.5B model is a free CPU default and is not tuned for quality; set `LLM_BACKEND=openai` for a stronger model. Raw numbers are in `eval/results.json`.
 
